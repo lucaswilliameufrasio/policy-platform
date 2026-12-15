@@ -1,0 +1,24 @@
+{
+  mode: 'full',
+  cases: 384,
+  allows: 9,
+  wrongAllow: 0,
+  wrongDeny: 0,
+  errors: 0
+}
+{
+  mode: 'lostGlobal',
+  cases: 384,
+  allows: 40,
+  wrongAllow: 31,
+  wrongDeny: 0,
+  errors: 0
+}
+{
+  mode: 'untyped',
+  cases: 384,
+  allows: 114,
+  wrongAllow: 105,
+  wrongDeny: 0,
+  errors: 320
+}

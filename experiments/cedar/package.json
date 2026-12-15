@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "@cedar-policy/cedar-wasm": "^4.15.0"
+  }
+}
