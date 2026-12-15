@@ -1,4 +1,6 @@
-# Policy Platform — pesquisa de autorização
+# Cacique — plataforma de políticas
+
+[Contrato v0 de integração com Guará e Tucano](CONTRACT.md)
 
 Objetivo: editar políticas uma vez, simular impacto e publicar apenas nos
 destinos que preservem a decisão. O repositório contém os experimentos da
