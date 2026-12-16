@@ -2,7 +2,8 @@
 
 O Cacique traduz a política de negócio do [Tucano](https://github.com/lucaswilliameufrasio/ai-governance)
 para artefatos específicos. O primeiro destino é [Guará](https://github.com/lucaswilliameufrasio/guara-authz).
-Contrato proposto para integração; ainda não há serviço de publicação.
+O adaptador local `guara.cjs` publica snapshots e substitui as regras
+diretas de um nó via SDK Node do Guará. Não há servidor de publicação.
 
 ## Subconjunto estático
 
@@ -29,6 +30,19 @@ O nó 3 pode 10, mas não 11, mesmo com concessão local. A versão 8 remove
 10 da raiz 1: o nó 3 perde 10. Rejeitar leitura da versão 7 quando exigida
 8. Falha de publicação conserva a versão anterior; divergência entre a
 versão do dicionário e a observada bloqueia a operação até ressincronizar.
+
+```js
+const sdk = require('../guara-authz/sdk/guara.cjs');
+const api = require('./guara.cjs').publisher(sdk, '../guara-authz/target/release/guara', 'lab.sqlite');
+api.publish(snapshot); // objeto acima
+api.replace({base:7, version:8, node:1, grants:[11], bans:[]});
+```
+
+O chamador fornece um artefato validado e mantém a relação entre
+`(versão, nó, capacidade, efeito)` e as políticas originais. A atualização
+substitui os dois conjuntos de permissões; não envia apenas o item a remover.
+Para reproduzir com o Tucano, no checkout irmão `guara-authz`, execute
+`cargo build --locked --release --bin guara` e `node sdk/pilot.cjs --integration`.
 
 ## Garantias para um adaptador
 
