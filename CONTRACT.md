@@ -38,6 +38,10 @@ api.publish(snapshot); // objeto acima
 api.replace({base:7, version:8, node:1, grants:[11], bans:[]});
 ```
 
+Mudança de pais sem republicar: `Engine::replace_parents` e
+`Postgres::replace_parents` no Guará (a API local ainda não expõe essa
+operação). Ciclos são rejeitados sem mudar a versão.
+
 O chamador fornece um artefato validado e mantém a relação entre
 `(versão, nó, capacidade, efeito)` e as políticas originais. A atualização
 substitui os dois conjuntos de permissões; não envia apenas o item a remover.
